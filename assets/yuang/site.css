@@ -135,6 +135,21 @@ input[type=range]::-moz-range-thumb {
   border-radius: 50%;
   border: 0;
 }
+#brightness {
+  --track: linear-gradient(to right, var(--ink) var(--brightness, 100%), var(--rule) var(--brightness, 100%));
+  background: none;
+}
+#brightness::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--track);
+}
+#brightness::-webkit-slider-thumb { margin-top: calc(2px - .26em); }
+#brightness::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--track);
+}
 
 /* Detail pages share the typography and paper of the index. */
 article h1 { font-size: 1.4em; text-wrap: balance; }

@@ -28,7 +28,7 @@
     const vars = {
       '--paper':grey(paper), '--ink':grey(ink), '--muted':grey(muted),
       '--rule':grey(tint(.235)), '--faint':grey(tint(.075 * wash)),
-      '--strong-rule':grey(tint(line)), '--wash':wash
+      '--strong-rule':grey(tint(line)), '--wash':wash, '--brightness':level + '%'
     };
     for (const [name,v] of Object.entries(vars)) root.style.setProperty(name, v);
     root.dataset.mode = dark ? 'dark' : 'light';
