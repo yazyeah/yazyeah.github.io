@@ -20,6 +20,8 @@ HUST = "https://english.hust.edu.cn/"
 AIA = "https://en-aia.hust.edu.cn/"
 CSU = "https://en.csu.edu.cn/"
 DUNDEE = "https://www.dundee.ac.uk/"
+INSTITUTE = "Shenzhen Loop Area Institute"
+UNIVERSITY = "Huazhong University of Science and Technology"
 SCHOOL = "School of Artificial Intelligence and Automation"
 STUDIO = "https://inkchime.amplify.app/"
 AWS = "https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas"
@@ -27,7 +29,7 @@ EARLIER = "https://doi.org/10.2139/ssrn.6954445"
 STUDIES = json.loads((HERE / "studies.json").read_text(encoding="utf-8"))
 BENCHMARKS = json.loads((HERE / "mhfl.json").read_text(encoding="utf-8"))
 ICONS = json.loads((HERE / "icons.json").read_text(encoding="utf-8"))
-DESCRIPTION = "Yuang Zhou is a PhD student at SLAI and HUST studying how small language models help teams of robots coordinate tasks and make decisions under time constraints."
+DESCRIPTION = f"Yuang Zhou is a PhD student at {INSTITUTE} and {UNIVERSITY} studying how small language models help robots work together."
 
 
 def save(path, text):
@@ -41,7 +43,6 @@ OUTLINES = {
     "website": "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20 M12 2c5.2 4.8 5.2 15.2 0 20-5.2-4.8-5.2-15.2 0-20Z",
     "history": "M3 4v5h5 M3.4 9a9 9 0 1 1 .5 7 M12 7v5l3.6 2.4",
     "music": "M9 17.5a3.5 2.5 0 1 1-7 0 3.5 2.5 0 1 1 7 0ZM9 17.5V5l12-2v12.5a3.5 2.5 0 1 1-7 0 3.5 2.5 0 1 1 7 0 M9 9l12-2",
-    "cloud": "M6.5 18.5h11a4.5 4.5 0 1 0 .2-9A6.2 6.2 0 0 0 5.6 10a4.3 4.3 0 0 0 .9 8.5Z",
     "data": "M3 3v17h18 M8 16v-5 M13 16V5 M18 16V8",
     "download": "M12 2.5v13 M6.5 10l5.5 5.5 5.5-5.5 M3.5 15v5.5h17V15",
     "back": "M3 12h18 M10 5l-7 7 7 7",
@@ -53,10 +54,6 @@ OUTLINES = {
 
 
 def icon(key):
-    # The official university marks are rendered from their own transparent
-    # artwork. CSS clips the two horizontal lockups to the emblem alone.
-    if key in ("hust", "slai", "csu", "dundee"):
-        return f'<img class="icon seal {key}" src="{ASSETS}marks/{key}.png" width="20" height="20" alt="" aria-hidden="true">'
     view = "64 43 300 340" if key == "devin" else "0 0 24 24"
     if key in ICONS:
         shape = f'<path fill="currentColor" fill-rule="evenodd" d="{ICONS[key]}"/>'
@@ -113,8 +110,8 @@ def metadata(s):
         return {
             "@context":"https://schema.org", "@type":"Person", "name":NAME,
             "url":ORIGIN, "sameAs":[ORCID,GITHUB], "jobTitle":"PhD student",
-            "affiliation":[{"@type":"EducationalOrganization","name":"Shenzhen Loop Area Institute","url":SLAI},
-                           {"@type":"CollegeOrUniversity","name":"Huazhong University of Science and Technology","url":HUST,
+            "affiliation":[{"@type":"EducationalOrganization","name":INSTITUTE,"alternateName":"SLAI","url":SLAI},
+                           {"@type":"CollegeOrUniversity","name":UNIVERSITY,"url":HUST,
                             "department":{"@type":"EducationalOrganization","name":SCHOOL,"alternateName":"AIA","url":AIA}}],
             "alumniOf":[{"@type":"CollegeOrUniversity","name":"Central South University","url":CSU},
                         {"@type":"CollegeOrUniversity","name":"University of Dundee","url":DUNDEE}],
@@ -219,8 +216,8 @@ def homepage():
         </div>
       </li>''')
     return frame(f'''  <div id="about">
-    <p class="degree">Currently a PhD student at {link(SLAI,"SLAI","Shenzhen Loop Area Institute","slai")} and {link(HUST,"HUST","Huazhong University of Science and Technology","hust")}’s {SCHOOL} ({link(AIA,"AIA",SCHOOL)}).</p>
-    <p class="degree">BEng in Mechanical Engineering, a joint degree from {link(CSU,"Central South University",mark="csu")} and the {link(DUNDEE,"University of Dundee",mark="dundee")}.</p>
+    <p class="degree">Currently a PhD student at {link(SLAI,INSTITUTE)}&nbsp;(SLAI) and the {link(AIA,SCHOOL)}&nbsp;(AIA) at {link(HUST,UNIVERSITY)}.</p>
+    <p class="degree">BEng in Mechanical Engineering, a joint degree from {link(CSU,"Central South University")} and the {link(DUNDEE,"University of Dundee")}.</p>
     <p>I study how small language models (e.g., compact versions of Gemma and Qwen) help teams of robots decide who does what and when. I explore how to train these models to weigh the benefits of a better plan against the cost of waiting.</p>
   </div>
   <section id="research">
@@ -235,7 +232,7 @@ def homepage():
     <h2>Projects</h2>
     <ul role="list">
       <li id="inkchime">
-        I built {link(STUDIO,"Inkchime",mark="music")} for the {link(AWS,"AWS Amplify Your Ideas hackathon",mark="cloud")}. You can draw a melody on a postcard and send it to a friend, who can add a second part to make a duet.
+        I built {link(STUDIO,"Inkchime")} for the {link(AWS,"AWS Amplify Your Ideas hackathon")}. You can draw a melody on a postcard and send it to a friend, who can add a second part to make a duet.
         <div class="meta links">
           {link(STUDIO,"Website",STUDIO,"website")}
           {link(GITHUB+"/inkchime","Code",mark="github")}
