@@ -23,7 +23,7 @@ EARLIER = "https://doi.org/10.2139/ssrn.6954445"
 STUDIES = json.loads((HERE / "studies.json").read_text(encoding="utf-8"))
 BENCHMARKS = json.loads((HERE / "mhfl.json").read_text(encoding="utf-8"))
 ICONS = json.loads((HERE / "icons.json").read_text(encoding="utf-8"))
-DESCRIPTION = "Yuang Zhou is a PhD student at SLAI and HUST studying fine-tuning and other post-training methods for small language models in multi-robot decision-making."
+DESCRIPTION = "Yuang Zhou is a PhD student at SLAI and HUST studying how small language models help teams of robots coordinate tasks and make decisions under time constraints."
 
 
 def save(path, text):
@@ -182,7 +182,7 @@ def homepage():
       </li>''')
     return frame(f'''  <div id="about">
     <p>I’m a PhD student at {link(SLAI,"SLAI","Shenzhen Loop Area Institute")} and {link(HUST,"HUST","Huazhong University of Science and Technology")}.</p>
-    <p>I study how small language models help teams of robots decide who does what and when. I focus on post-training methods such as fine-tuning.</p>
+    <p>I study how small language models can help teams of robots decide who does what and when. I explore how to train these models to weigh the benefits of a better plan against the cost of waiting.</p>
   </div>
   <section id="research">
     <span id="papers"></span><span id="portfolio"></span>
