@@ -22,7 +22,8 @@ AWS = "https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779
 EARLIER = "https://doi.org/10.2139/ssrn.6954445"
 STUDIES = json.loads((HERE / "studies.json").read_text(encoding="utf-8"))
 BENCHMARKS = json.loads((HERE / "mhfl.json").read_text(encoding="utf-8"))
-DESCRIPTION = "Yuang Zhou is a PhD student at SLAI and HUST studying small language models for multi-robot planning and time-sensitive decisions."
+ICONS = json.loads((HERE / "icons.json").read_text(encoding="utf-8"))
+DESCRIPTION = "Yuang Zhou is a PhD student at SLAI and HUST studying fine-tuning and other post-training methods for small language models in multi-robot decision-making."
 
 
 def save(path, text):
@@ -36,10 +37,21 @@ def link(url, label, hint=""):
     return f'<a href="{escape(url)}"{title}>{escape(label)}</a>'
 
 
+def contact(label, address):
+    url = "mailto:" + address if label == "Email" else address
+    icon = ICONS[label.lower()]
+    return f'''<a href="{escape(url)}" aria-label="{label} {escape(address)}">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="{icon}"/></svg>
+        <span>{escape(address)}</span>
+      </a>'''
+
+
 def bibtex(s):
     names = ["{}, {}".format(n.split()[-1], " ".join(n.split()[:-1])) for n in s["authors"]]
     title = re.sub(r"\b(SC-FAST-LIVO2|UAQM-MedFuse|SLAM|BP)\b",r"{\1}",s["title"])
     fields = [("title",title), ("author", " and ".join(names)), *s["bibfields"], ("year",str(s["year"]))]
+    if s.get("status"):
+        fields.append(("note", f'Manuscript submitted to {s["venue"]}, {s["status"]}'))
     if s["doi"]:
         fields.append(("doi",s["doi"]))
     body = ",\n".join("  "+key+" = {"+value+"}" for key,value in fields)
@@ -69,7 +81,7 @@ def metadata(s):
             "url":ORIGIN, "sameAs":[ORCID,GITHUB], "jobTitle":"PhD student",
             "affiliation":[{"@type":"EducationalOrganization","name":"Shenzhen Loop Area Institute","url":SLAI},
                            {"@type":"CollegeOrUniversity","name":"Huazhong University of Science and Technology","url":HUST}],
-            "knowsAbout":["Small language models","Multi-robot planning","Robotics"],
+            "knowsAbout":["Small language models","Post-training","Fine-tuning","Multi-robot coordination","Decision-making"],
         }
     record = {
         "@context":"https://schema.org", "@type":"ScholarlyArticle",
@@ -79,6 +91,8 @@ def metadata(s):
     }
     if s["doi"]:
         record.update({"sameAs":"https://doi.org/"+s["doi"],"identifier":s["doi"],"datePublished":str(s["year"])})
+    elif s.get("status"):
+        record["creativeWorkStatus"] = s["status"]
     return record
 
 
@@ -136,10 +150,24 @@ def frame(main, s=None):
 </html>'''
 
 
+def venue_line(s, detail=False):
+    venue = f'<cite>{escape(s["venue"])}</cite>'
+    if s.get("status"):
+        return f'Submitted to {venue} <span class="review">({s["year"]}, {escape(s["status"])})</span>'
+    if detail and s["detail"]:
+        venue += ", " + s["detail"]
+    return f'{venue} ({s["year"]})'
+
+
+def repository_links(s):
+    wiki = s["repo"].replace("https://github.com/", "https://deepwiki.com/", 1)
+    return link(s["repo"],"Code") + " " + link(wiki,"DeepWiki")
+
+
 def resources(s):
     if s["doi"]:
-        return link("https://doi.org/"+s["doi"],"Paper") + " · " + link(s["repo"],"Code")
-    return link(s["repo"],"Code") + " · " + link(EARLIER,"Earlier version","SAQM-MedFuse on SSRN")
+        return link("https://doi.org/"+s["doi"],"Paper") + " " + repository_links(s)
+    return repository_links(s) + " " + link(EARLIER,"Earlier version","SAQM-MedFuse on SSRN")
 
 
 def homepage():
@@ -147,11 +175,14 @@ def homepage():
     for s in STUDIES:
         items.append(f'''      <li id="paper-{s["slug"]}">
         {link(slug(s),s["title"])}
-        <div class="meta"><span><cite>{s["venue"]}</cite> ({s["year"]})</span><span>{resources(s)}</span></div>
+        <div class="meta">
+          <div class="venue">{venue_line(s)}</div>
+          <div class="links">{resources(s)}</div>
+        </div>
       </li>''')
     return frame(f'''  <div id="about">
-    <p>I’m a PhD student at {link(SLAI,"SLAI","Shenzhen Loop Area Institute")} and {link(HUST,"HUST","Huazhong University of Science and Technology")}. I study how small language models can help robots work together. <button type="button" id="more" class="text-button" aria-controls="current-work" aria-expanded="true" hidden>More</button></p>
-    <p id="current-work">In MuJoCo, I simulate how drones and boats divide up inspection tasks and meet to recharge. I also study when a robot facing a deadline should wait for a model’s advice and when it should act on its own.</p>
+    <p>I’m a PhD student at {link(SLAI,"SLAI","Shenzhen Loop Area Institute")} and {link(HUST,"HUST","Huazhong University of Science and Technology")}.</p>
+    <p>I study how small language models help teams of robots decide who does what and when. I focus on post-training methods such as fine-tuning.</p>
   </div>
   <section id="research">
     <span id="papers"></span><span id="portfolio"></span>
@@ -166,19 +197,23 @@ def homepage():
     <ul>
       <li id="inkchime">
         I built {link(STUDIO,"Inkchime")} for the {link(AWS,"AWS Amplify Your Ideas hackathon")}. You can draw a melody on a postcard and send it to a friend, who can add a second part to make a duet.
-        <div class="meta">{link(ORIGIN+"inkchime/?watch=1","Film")} · {link(GITHUB+"/inkchime","Code")}<span class="sample" hidden> · <button type="button" id="listen" class="text-button" aria-pressed="false"><span>Listen to</span> <i>Trailhead</i></button></span></div>
+        <div class="meta links">{link(ORIGIN+"inkchime/?watch=1","Film")} {link(GITHUB+"/inkchime","Code")} <span class="sample" hidden><button type="button" id="listen" class="text-button" aria-pressed="false"><span>Listen to</span> <i>Trailhead</i></button></span></div>
         <audio id="music" preload="none" src="{ASSETS}trailhead.mp3"></audio>
       </li>
     </ul>
   </section>
   <section id="contact">
     <h2>Contact</h2>
-    <p>{link("mailto:"+EMAIL,EMAIL)} <span>·</span> {link(GITHUB,"GitHub")} <span>·</span> {link(ORCID,"ORCID")}</p>
+    <address>
+      {contact("Email",EMAIL)}
+      {contact("GitHub",GITHUB)}
+      {contact("ORCID",ORCID)}
+    </address>
   </section>''')
 
 
 def accuracy(s):
-    options = ["UO", "KAIST · 2 Nm", "KAIST · 4 Nm"]
+    options = ["UO", "KAIST 2 Nm", "KAIST 4 Nm"]
     buttons = "".join(f'<button type="button" class="text-button" aria-pressed="{str(i==0).lower()}" data-set="{i}">{n}</button>' for i,n in enumerate(options))
     rows = []
     static = []
@@ -273,10 +308,7 @@ def sensor_loss(s):
 def article(s):
     figs = {"mhfl-mca":accuracy, "sc-fast-livo2":loop_closure, "uaqm-medfuse":sensor_loss}
     authors = ", ".join(s["authors"][:-1]) + ", and " + s["authors"][-1]
-    venue = s["venue"]
-    if s["slug"] == "sc-fast-livo2":
-        venue = "IEEE International Conference on Artificial Intelligence, Robotics, and Control (AIRC)"
-    venue = f'<cite>{venue}</cite>' + (", "+s["detail"] if s["detail"] else "") + f' ({s["year"]})'
+    venue = venue_line(s, detail=True)
     note = ""
     if not s["doi"]:
         note = f'''    <p class="note">The {link(EARLIER,"earlier SSRN preprint")} uses the name SAQM-MedFuse. This page follows the {link(s["repo_record"],"revised UAQM-MedFuse record")}.</p>'''
@@ -288,8 +320,8 @@ def article(s):
     return frame(f'''  <article>
     <h1>{escape(s["title"])}</h1>
     <p class="authors">{escape(authors)}</p>
-    <p class="meta">{venue}</p>
-    <p class="meta">{link(s["repo"],"Code")} · {ref}</p>
+    <p class="meta venue">{venue}</p>
+    <p class="meta links">{repository_links(s)} {ref}</p>
 {note}
     <section>
       <h2>Method</h2>

@@ -3,22 +3,6 @@
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const all = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
-  const more = $('#more');
-  if (more) {
-    const text = $('#current-work');
-    const narrow = window.matchMedia('(max-width: 34em)');
-    let expanded = false;
-    const update = () => {
-      more.hidden = !narrow.matches;
-      text.hidden = narrow.matches && !expanded;
-      more.setAttribute('aria-expanded', String(!text.hidden));
-      more.textContent = expanded ? 'Less' : 'More';
-    };
-    more.addEventListener('click', () => { expanded = !expanded; update(); });
-    narrow.addEventListener?.('change', update);
-    update();
-  }
-
   const music = $('#music');
   const listen = $('#listen');
   if (music && listen && music.canPlayType('audio/mpeg')) {

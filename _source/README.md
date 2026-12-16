@@ -13,11 +13,11 @@ Visit [the local preview](http://127.0.0.1:8000/). Commit the generated pages, c
 
 ## Editing content
 
-- The identity, contact links and project live in `build.py`. The short biography always appears. The second paragraph folds under **More** on phones.
+- The identity, contact links and project live in `build.py`. The full biography appears at all screen sizes. The GitHub and ORCID paths in `icons.json` come from [Simple Icons](https://github.com/simple-icons/simple-icons) ([CC0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md)). The envelope is an original outline.
 - `studies.json` holds the papers in display order, including author order, titles, publication information and external links. Keep article slugs stable so existing links keep working.
 - The first paper follows the [publisher’s volume year](https://doi.org/10.1016/j.aei.2026.105277). The [IEEE article](https://doi.org/10.1109/AIRC69745.2026.11631407) links to the main code repository and a separate Catkin workspace.
-- The [UAQM-MedFuse citation file](https://github.com/yazyeah/UAQM-MedFuse/blob/main/CITATION.cff) identifies the current work as a preprint. The [SSRN DOI](https://doi.org/10.2139/ssrn.6954445) belongs to the earlier SAQM-MedFuse manuscript. Keep them distinct when updating the citation.
-- Each article has its own figure function in `build.py`. The homepage links directly to each article, source repository and available paper.
+- The [UAQM-MedFuse citation file](https://github.com/yazyeah/UAQM-MedFuse/blob/main/CITATION.cff) supplies the title and authors. The current submission status is recorded separately in `studies.json`. Keep the BibTeX type as `unpublished` during review. The [SSRN DOI](https://doi.org/10.2139/ssrn.6954445) belongs to the earlier SAQM-MedFuse manuscript.
+- Each article has its own figure function in `build.py`. The three research entries pair the GitHub repository with its matching DeepWiki page. Inkchime has a separate set of links.
 
 ## Figure and media sources
 

@@ -62,12 +62,28 @@ button, summary, input[type=range] { cursor: pointer; }
 .studies li > a { display: block; width: fit-content; text-wrap: balance; letter-spacing: -.006em; }
 @media (min-width: 40em) {
   .studies li > a { font-size: .98em; }
+  .studies .meta { font-size: .86em; line-height: 1.57; }
 }
-.studies .meta { display: flex; flex-wrap: wrap; column-gap: .8em; }
-.studies .meta span:last-child, .meta button { white-space: nowrap; }
+.venue { text-wrap: balance; letter-spacing: -.005em; }
+.review, .meta button { white-space: nowrap; }
+.links { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: .88em; }
+.links a { overflow-wrap: anywhere; }
 #about p, #inkchime { text-wrap: pretty; }
-#contact p { font-size: .94em; }
-#contact span { margin: 0 .12em; color: var(--muted); }
+address {
+  display: grid;
+  gap: .25em;
+  font-size: .94em;
+  font-style: normal;
+}
+address a {
+  display: grid;
+  grid-template-columns: 1em minmax(0, 1fr);
+  gap: .62em;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+address svg { width: 1em; height: 1em; margin-top: .36em; }
 .margin-drawing {
   position: fixed;
   right: 0;
@@ -219,14 +235,9 @@ th:first-child { text-align: left; }
   .tone button { width: 1.78em; height: 2em; }
   #brightness { width: 2.7em; }
   ul { padding-left: 1em; }
-  #contact span { margin: 0; }
   .legend { flex-wrap: wrap; gap: .3em 1em; }
   .measure { font-size: .81em; gap: .3em; }
   .readings { font-size: .82em; }
-}
-@media (max-width: 23.5em) {
-  #contact a:first-child { display: block; }
-  #contact span:first-of-type { display: none; }
 }
 @media (max-width: 22em) {
   main { width: calc(100% - 1.8em); }
@@ -234,6 +245,8 @@ th:first-child { text-align: left; }
   .tone button { width: 1.6em; }
   .tabs { gap: .6em; }
   .measure { font-size: .78em; }
+  address { font-size: .875em; }
+  address a { gap: .42em; }
 }
 @media (forced-colors: active) {
   .tone, .margin-drawing { display: none; }
@@ -253,8 +266,7 @@ th:first-child { text-align: left; }
     font-size: 12pt;
   }
   .tone, .article header, footer, .margin-drawing, .sample, .js .enhanced { display: none !important; }
-  .js .fallback, #current-work[hidden] { display: block !important; }
-  #more { display: none; }
+  .js .fallback { display: block !important; }
   main { width: 100%; padding: 0; }
   h2 { break-after: avoid; }
   li, figure { break-inside: avoid; }

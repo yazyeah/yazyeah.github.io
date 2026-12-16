@@ -64,7 +64,7 @@
       "Xuanbo Wang"
     ],
     "title": "SC-FAST-LIVO2: A Cross-Modal Loop Closure Framework for Long-Term SLAM with Reduced Drift",
-    "venue": "IEEE AIRC",
+    "venue": "7th International Conference on Artificial Intelligence, Robotics, and Control",
     "detail": "157–164",
     "year": 2026,
     "doi": "10.1109/AIRC69745.2026.11631407",
@@ -112,17 +112,14 @@
       "Aoxuan Li"
     ],
     "title": "UAQM-MedFuse: Underestimation-Sensitive Quality-Driven Multimodal Fusion for Cuffless Blood Pressure Estimation and BP-stage Classification",
-    "venue": "Preprint",
+    "venue": "Biomedical Signal Processing and Control",
+    "status": "Major Revision",
     "detail": "",
     "year": 2026,
     "doi": null,
     "bibkey": "zhou2026uaqmmedfuse",
     "bibtype": "unpublished",
     "bibfields": [
-      [
-        "note",
-        "Preprint"
-      ],
       [
         "url",
         "https://github.com/yazyeah/UAQM-MedFuse/blob/main/CITATION.cff"
