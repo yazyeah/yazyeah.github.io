@@ -159,6 +159,14 @@ figure {
   border-block: 1px solid var(--rule);
   font-variant-numeric: tabular-nums;
 }
+#stress figure { border-block-width: 1.5px; }
+/* Keep the extra half pixel visible when thin borders snap to one device pixel. */
+@media (max-resolution: 1.33dppx) {
+  #stress figure {
+    border-block-width: 2px;
+    border-block-color: color-mix(in srgb, var(--rule) 75%, var(--paper));
+  }
+}
 figcaption { font-style: italic; font-size: .95em; }
 .tabs { display: flex; gap: .95em; line-height: 2.4; margin: .2em 0; font-size: .86em; }
 .tabs [aria-pressed=true] { text-decoration: none; font-weight: bold; }
