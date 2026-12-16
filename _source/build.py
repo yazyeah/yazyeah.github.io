@@ -318,7 +318,7 @@ def article(s):
     venue = venue_line(s, detail=True)
     note = ""
     if not s["doi"]:
-        note = f'''    <p class="note">The {link(EARLIER,"earlier SSRN preprint")} uses the name SAQM-MedFuse. This page follows the {link(s["repo_record"],"revised UAQM-MedFuse record")}.</p>'''
+        note = f'''    <p class="note">The {link(EARLIER,"earlier SSRN preprint")} uses the name SAQM-MedFuse.</p>'''
     ref = link("https://doi.org/"+s["doi"],s["doi"]) if s["doi"] else link(s["repo_record"],"Citation record")
     links = []
     for label,dest in s["resources"]:
