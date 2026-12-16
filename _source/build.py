@@ -173,8 +173,9 @@ def resources(s):
 def homepage():
     items = []
     for s in STUDIES:
+        title = escape(s["title"]).replace("Long-Term SLAM", '<span class="term">Long-Term SLAM</span>')
         items.append(f'''      <li id="paper-{s["slug"]}">
-        {link(slug(s),s["title"])}
+        <a href="{slug(s)}">{title}</a>
         <div class="meta">
           <div class="venue">{venue_line(s)}</div>
           <div class="links">{resources(s)}</div>

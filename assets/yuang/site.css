@@ -60,6 +60,8 @@ button, summary, input[type=range] { cursor: pointer; }
 .meta, .note, .home-link { font-size: .9em; line-height: 1.5; color: var(--muted); }
 .meta { margin-top: .15em; }
 .studies li > a { display: block; width: fit-content; text-wrap: balance; letter-spacing: -.006em; }
+#paper-sc-fast-livo2 > a { text-wrap: pretty; }
+.studies .term { white-space: nowrap; }
 @media (min-width: 40em) {
   .studies li > a { font-size: .98em; }
   .studies .meta { font-size: .86em; line-height: 1.57; }
