@@ -197,7 +197,13 @@ def homepage():
     <ul>
       <li id="inkchime">
         I built {link(STUDIO,"Inkchime")} for the {link(AWS,"AWS Amplify Your Ideas hackathon")}. You can draw a melody on a postcard and send it to a friend, who can add a second part to make a duet.
-        <div class="meta links">{link(ORIGIN+"inkchime/?watch=1","Film")} {link(GITHUB+"/inkchime","Code")} <span class="sample" hidden><button type="button" id="listen" class="text-button" aria-pressed="false"><span>Listen to</span> <i>Trailhead</i></button></span></div>
+        <div class="meta links">
+          {link(STUDIO,STUDIO.rstrip("/"))}
+          <span class="links">
+            {link(GITHUB+"/inkchime","Code")}
+            <span class="sample" hidden><button type="button" id="listen" class="text-button" aria-pressed="false"><span>Listen to</span> <i>Trailhead</i></button></span>
+          </span>
+        </div>
         <audio id="music" preload="none" src="{ASSETS}trailhead.mp3"></audio>
       </li>
     </ul>

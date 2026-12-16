@@ -25,7 +25,7 @@ Visit [the local preview](http://127.0.0.1:8000/). Commit the generated pages, c
 - The loop correction figure is a schematic with a synthetic path. Its caption links to the authors’ [mapping comparison](https://github.com/jxk6575/SC_FAST_LIVO2/blob/main/assets/SLAM_Compare.png).
 - `uaqm-stress.csv` contains five aggregate columns from the [published dropout and noise grid](https://github.com/yazyeah/UAQM-MedFuse/blob/main/results/diagnostics/joint_dropout_noise_grid_2d.csv).
 - `assets/yuang/earth.webp` is an original, AI-generated pencil drawing. The stylesheet reverses the same lines on dark backgrounds and keeps the drawing outside the reading column.
-- `assets/yuang/trailhead.mp3` is a compressed preview of `inkchime/media/trailhead.wav`. The browser loads it only after a visitor requests playback. The film link points to the existing public Inkchime page.
+- `assets/yuang/trailhead.mp3` is a compressed preview of `inkchime/media/trailhead.wav`. The browser loads it only after a visitor requests playback. Both the project name and the visible website address point to the live Inkchime app.
 
 ## Checking a change
 
