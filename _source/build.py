@@ -17,6 +17,10 @@ GITHUB = "https://github.com/yazyeah"
 ORCID = "https://orcid.org/0009-0005-8378-9784"
 SLAI = "https://www.slai.edu.cn/en"
 HUST = "https://english.hust.edu.cn/"
+AIA = "https://en-aia.hust.edu.cn/"
+CSU = "https://en.csu.edu.cn/"
+DUNDEE = "https://www.dundee.ac.uk/"
+SCHOOL = "School of Artificial Intelligence and Automation"
 STUDIO = "https://inkchime.amplify.app/"
 AWS = "https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas"
 EARLIER = "https://doi.org/10.2139/ssrn.6954445"
@@ -32,9 +36,39 @@ def save(path, text):
     dest.write_text(text.rstrip() + "\n", encoding="utf-8", newline="\n")
 
 
-def link(url, label, hint=""):
+OUTLINES = {
+    "paper": "M5 2.5h9l5 5v14H5z M14 2.5V8h5 M8.5 12h7 M8.5 16h5",
+    "website": "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20 M12 2c5.2 4.8 5.2 15.2 0 20-5.2-4.8-5.2-15.2 0-20Z",
+    "history": "M3 4v5h5 M3.4 9a9 9 0 1 1 .5 7 M12 7v5l3.6 2.4",
+    "music": "M9 17.5a3.5 2.5 0 1 1-7 0 3.5 2.5 0 1 1 7 0ZM9 17.5V5l12-2v12.5a3.5 2.5 0 1 1-7 0 3.5 2.5 0 1 1 7 0 M9 9l12-2",
+    "cloud": "M6.5 18.5h11a4.5 4.5 0 1 0 .2-9A6.2 6.2 0 0 0 5.6 10a4.3 4.3 0 0 0 .9 8.5Z",
+    "data": "M3 3v17h18 M8 16v-5 M13 16V5 M18 16V8",
+    "download": "M12 2.5v13 M6.5 10l5.5 5.5 5.5-5.5 M3.5 15v5.5h17V15",
+    "back": "M3 12h18 M10 5l-7 7 7 7",
+    "expand": "M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6",
+    "close": "M5 5l14 14M19 5 5 19",
+    "plus": "M4 12h16M12 4v16",
+    "minus": "M4 12h16",
+}
+
+
+def icon(key):
+    # The official university marks are rendered from their own transparent
+    # artwork. CSS clips the two horizontal lockups to the emblem alone.
+    if key in ("hust", "slai", "csu", "dundee"):
+        return f'<img class="icon seal {key}" src="{ASSETS}marks/{key}.png" width="20" height="20" alt="" aria-hidden="true">'
+    view = "64 43 300 340" if key == "devin" else "0 0 24 24"
+    if key in ICONS:
+        shape = f'<path fill="currentColor" fill-rule="evenodd" d="{ICONS[key]}"/>'
+    else:
+        shape = f'<path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="{OUTLINES[key]}"/>'
+    return f'<svg class="icon {key}" viewBox="{view}" width="17" height="17" aria-hidden="true">{shape}</svg>'
+
+
+def link(url, label, hint="", mark=""):
     title = f' title="{escape(hint)}"' if hint else ""
-    return f'<a href="{escape(url)}"{title}>{escape(label)}</a>'
+    before = icon(mark) if mark else ""
+    return f'<a href="{escape(url)}"{title}>{before}{escape(label)}</a>'
 
 
 def contact(label, address):
@@ -80,7 +114,10 @@ def metadata(s):
             "@context":"https://schema.org", "@type":"Person", "name":NAME,
             "url":ORIGIN, "sameAs":[ORCID,GITHUB], "jobTitle":"PhD student",
             "affiliation":[{"@type":"EducationalOrganization","name":"Shenzhen Loop Area Institute","url":SLAI},
-                           {"@type":"CollegeOrUniversity","name":"Huazhong University of Science and Technology","url":HUST}],
+                           {"@type":"CollegeOrUniversity","name":"Huazhong University of Science and Technology","url":HUST,
+                            "department":{"@type":"EducationalOrganization","name":SCHOOL,"alternateName":"AIA","url":AIA}}],
+            "alumniOf":[{"@type":"CollegeOrUniversity","name":"Central South University","url":CSU},
+                        {"@type":"CollegeOrUniversity","name":"University of Dundee","url":DUNDEE}],
             "knowsAbout":["Small language models","Post-training","Fine-tuning","Multi-robot coordination","Decision-making"],
         }
     record = {
@@ -161,13 +198,13 @@ def venue_line(s, detail=False):
 
 def repository_links(s):
     wiki = s["repo"].replace("https://github.com/", "https://deepwiki.com/", 1)
-    return link(s["repo"],"Code") + " " + link(wiki,"DeepWiki")
+    return link(s["repo"],"Code",mark="github") + " " + link(wiki,"DeepWiki",mark="devin")
 
 
 def resources(s):
     if s["doi"]:
-        return link("https://doi.org/"+s["doi"],"Paper") + " " + repository_links(s)
-    return repository_links(s) + " " + link(EARLIER,"Earlier version","SAQM-MedFuse on SSRN")
+        return link("https://doi.org/"+s["doi"],"Paper",mark="paper") + " " + repository_links(s)
+    return repository_links(s) + " " + link(EARLIER,"Earlier version","SAQM-MedFuse on SSRN","history")
 
 
 def homepage():
@@ -175,35 +212,34 @@ def homepage():
     for s in STUDIES:
         title = escape(s["title"]).replace("Long-Term SLAM", '<span class="term">Long-Term SLAM</span>')
         items.append(f'''      <li id="paper-{s["slug"]}">
-        <a href="{slug(s)}">{title}</a>
+        <a href="{slug(s)}">{icon("paper")}{title}</a>
         <div class="meta">
           <div class="venue">{venue_line(s)}</div>
           <div class="links">{resources(s)}</div>
         </div>
       </li>''')
     return frame(f'''  <div id="about">
-    <p>I’m a PhD student at {link(SLAI,"SLAI","Shenzhen Loop Area Institute")} and {link(HUST,"HUST","Huazhong University of Science and Technology")}.</p>
-    <p>I study how small language models can help teams of robots decide who does what and when. I explore how to train these models to weigh the benefits of a better plan against the cost of waiting.</p>
+    <p class="degree">Currently a PhD student at {link(SLAI,"SLAI","Shenzhen Loop Area Institute","slai")} and {link(HUST,"HUST","Huazhong University of Science and Technology","hust")}’s {SCHOOL} ({link(AIA,"AIA",SCHOOL)}).</p>
+    <p class="degree">BEng in Mechanical Engineering, a joint degree from {link(CSU,"Central South University",mark="csu")} and the {link(DUNDEE,"University of Dundee",mark="dundee")}.</p>
+    <p>I study how small language models (e.g., compact versions of Gemma and Qwen) help teams of robots decide who does what and when. I explore how to train these models to weigh the benefits of a better plan against the cost of waiting.</p>
   </div>
   <section id="research">
     <span id="papers"></span><span id="portfolio"></span>
     <h2>Selected research</h2>
-    <ul class="studies">
+    <ul class="studies" role="list">
 {chr(10).join(items)}
     </ul>
   </section>
   <section id="projects">
     <span id="open-source"></span>
     <h2>Projects</h2>
-    <ul>
+    <ul role="list">
       <li id="inkchime">
-        I built {link(STUDIO,"Inkchime")} for the {link(AWS,"AWS Amplify Your Ideas hackathon")}. You can draw a melody on a postcard and send it to a friend, who can add a second part to make a duet.
+        I built {link(STUDIO,"Inkchime",mark="music")} for the {link(AWS,"AWS Amplify Your Ideas hackathon",mark="cloud")}. You can draw a melody on a postcard and send it to a friend, who can add a second part to make a duet.
         <div class="meta links">
-          {link(STUDIO,STUDIO.rstrip("/"))}
-          <span class="links">
-            {link(GITHUB+"/inkchime","Code")}
-            <span class="sample" hidden><button type="button" id="listen" class="text-button" aria-pressed="false"><span>Listen to</span> <i>Trailhead</i></button></span>
-          </span>
+          {link(STUDIO,"Website",STUDIO,"website")}
+          {link(GITHUB+"/inkchime","Code",mark="github")}
+          <span class="sample" hidden><button type="button" id="listen" class="text-button" aria-pressed="false">{icon("music")}<span>Listen to</span> <i>Trailhead</i></button></span>
         </div>
         <audio id="music" preload="none" src="{ASSETS}trailhead.mp3"></audio>
       </li>
@@ -273,7 +309,7 @@ def loop_closure(s):
       </svg>
       <figcaption class="legend"><span>Original estimate</span><span>With loop closure</span></figcaption>
       <div class="loop-control enhanced"><label for="correction">Correction</label><input id="correction" type="range" value="100" min="0" max="100"><output for="correction">100%</output></div>
-      <p class="note">This diagram uses a synthetic route to illustrate drift correction. The project repository includes the {link(s['repo']+"/blob/main/assets/SLAM_Compare.png","actual mapping comparison")}.</p>
+      <p class="note">This illustration uses a synthetic route. The maps above show the recorded data.</p>
     </figure>
   </section>'''
 
@@ -295,11 +331,11 @@ def sensor_loss(s):
             label = f"{drop}% PPG loss, noise {n}, mean error {mean:.2f} mmHg"
             out+=f'''<td><button type="button" class="cell" style="--heat:{alpha:.3f}" aria-label="{label}" data-mean="{mean:.2f}" data-sbp="{sbp:.2f}" data-dbp="{dbp:.2f}" aria-pressed="{str(drop==0 and n=='0.0').lower()}" disabled>{mean:.2f}</button></td>'''
         rows.append(f'<tr><th scope="row">{drop}%</th>{out}</tr>')
-    return f'''  <section id="stress">
-    <h2>When the pulse signal drops out</h2>
+    return f'''  <details id="stress">
+    <summary>Explore errors when the pulse signal drops out</summary>
     <p>With ten calibration examples per person and no added noise, the mean absolute error rose from 7.35 to 8.70 mmHg when the PPG signal disappeared.</p>
-    <figure>
-      <figcaption>Mean absolute error (mmHg)</figcaption>
+    <div class="error-table">
+      <i>Mean absolute error (mmHg)</i>
       <p class="note">Rows show PPG loss. Columns show Gaussian noise σ. <span class="enhanced">Choose a cell for the systolic and diastolic errors.</span></p>
       <table class="grid" aria-label="Mean absolute error by PPG loss and noise level"><thead><tr><th scope="col">Loss</th>{''.join('<th scope="col">'+n+'</th>' for n in cols)}</tr></thead>
         <tbody>{''.join(rows)}</tbody>
@@ -308,8 +344,67 @@ def sensor_loss(s):
         <span>Systolic <b id="sbp">9.44</b></span><span>Diastolic <b id="dbp">5.26</b></span><span>Mean <b id="mean">7.35</b></span>
       </output>
       <p class="note">The {link(s["repo"]+"/blob/main/results/diagnostics/joint_dropout_noise_grid_2d.csv","reported results")} cover 4,560 query segments in the MIMIC-BP test set. This research model has no clinical validation and should not guide medical decisions.</p>
-    </figure>
-  </section>'''
+    </div>
+  </details>'''
+
+
+def publication(file, label, alt, finding, original):
+    source = "../" + ASSETS + "figures/" + file
+    width, height = {
+        "mhfl-mca.svg": (8192, 8192),
+        "sc-fast-livo2.png": (1024, 490),
+        "uaqm-agreement.svg": (520, 429),
+        "uaqm-distribution.svg": (523, 251),
+    }[file]
+    arch = ' class="architecture"' if file == "mhfl-mca.svg" else ""
+    download = f' <a href="{source}" download aria-label="Download {escape(label)} as SVG">{icon("download")}SVG</a>' if file.endswith(".svg") else ""
+    return f'''    <figure class="publication">
+      <a class="plate" href="{source}" aria-label="Enlarge {escape(label)}" data-figure="{escape(label)}">
+        <span class="plate-head"><i>{escape(label)}</i><span class="enlarge">{icon('expand')}Enlarge</span></span>
+        <span class="visual"><img{arch} src="{source}" width="{width}" height="{height}" alt="{escape(alt)}" loading="lazy" decoding="async"></span>
+      </a>
+      <figcaption class="note">{escape(finding)}<span class="links">{link(original,"Original figure",mark="github")}{download}</span></figcaption>
+    </figure>'''
+
+
+def illustrations(s):
+    src = s["repo"] + "/blob/main/"
+    if s["slug"] == "mhfl-mca":
+        return publication(
+            "mhfl-mca.svg", "MHFL-MCA architecture",
+            "Two signal encoders, bidirectional cross-attention, adaptive modality weighting, a fusion classifier and the output metrics.",
+            "Each branch queries the other signal’s features. The model learns a pair of weights for each input.",
+            src + "MHFL-MCA%20Supplementary%20Experiments/figures/MHFL-MCA_architecture.jpeg")
+    if s["slug"] == "sc-fast-livo2":
+        return publication(
+            "sc-fast-livo2.png", "Mapping comparison",
+            "Two views of a point cloud with cyan trajectories. The red circles in the left column mark drift that is reduced on the right.",
+            "FAST-LIVO2 is on the left and SC-FAST-LIVO2 on the right. Red circles mark drift in the baseline map.",
+            src + "assets/SLAM_Compare.png")
+    distribution = publication(
+        "uaqm-distribution.svg", "Figure 6. Study groups",
+        "Blood pressure stages in all six data partitions and contours comparing systolic and diastolic readings in the two test cohorts.",
+        "The bars show how common each blood pressure stage was in each group. The contours compare readings from MIMIC-BP and VitalDB.",
+        src + "figures/Fig_06_split_class_distribution.png")
+    agreement = publication(
+        "uaqm-agreement.svg", "Figure 8. Systolic pressure",
+        "Estimated versus reference pressure, a Bland–Altman plot, the error surface and signed bias by pressure range.",
+        "Across 4,560 test segments, the model tended to overestimate low systolic readings and underestimate high ones.",
+        src + "figures/Fig_08_agreement_and_range_bias.png")
+    return distribution + "\n" + agreement
+
+
+def viewer():
+    return f'''  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-tools">
+      <strong id="viewer-title"></strong>
+      <button type="button" data-zoom="out" aria-label="Zoom out" title="Zoom out">{icon('minus')}</button>
+      <button type="button" data-zoom="fit" aria-label="Fit figure" title="Fit figure">Fit</button>
+      <button type="button" data-zoom="in" aria-label="Zoom in" title="Zoom in">{icon('plus')}</button>
+      <button type="button" data-close aria-label="Close figure" title="Close (Esc)" autofocus>{icon('close')}</button>
+    </div>
+    <div class="pan" role="region" aria-label="Figure" tabindex="0"></div>
+  </dialog>'''
 
 
 def article(s):
@@ -319,11 +414,12 @@ def article(s):
     note = ""
     if not s["doi"]:
         note = f'''    <p class="note">The {link(EARLIER,"earlier SSRN preprint")} uses the name SAQM-MedFuse.</p>'''
-    ref = link("https://doi.org/"+s["doi"],s["doi"]) if s["doi"] else link(s["repo_record"],"Citation record")
+    ref = link("https://doi.org/"+s["doi"],s["doi"],mark="paper") if s["doi"] else link(s["repo_record"],"Citation record",mark="paper")
     links = []
     for label,dest in s["resources"]:
         url = s["repo"]+dest if dest.startswith("/") else dest
-        links.append(f'      <li>{link(url,label)}</li>')
+        mark = "paper" if label == "IEEE Xplore" else ("data" if label in ("Datasets", "Evaluation results") else "github")
+        links.append(f'      <li>{link(url,label,mark=mark)}</li>')
     return frame(f'''  <article>
     <h1>{escape(s["title"])}</h1>
     <p class="authors">{escape(authors)}</p>
@@ -334,11 +430,12 @@ def article(s):
       <h2>Method</h2>
       <p>{s["methods"][0]}</p>
       <p>{s["methods"][1]}</p>
+{illustrations(s)}
     </section>
 {figs[s["slug"]](s)}
     <section id="resources">
       <h2>Resources</h2>
-      <ul>
+      <ul role="list">
 {chr(10).join(links)}
       </ul>
     </section>
@@ -349,10 +446,11 @@ def article(s):
         <pre tabindex="0">{escape(bibtex(s))}</pre>
         <button type="button" id="copy" class="text-button enhanced" aria-live="polite">Copy BibTeX</button>
       </details>
-      <p><a href="../{ASSETS+s['slug']}.bib" download>Download citation</a></p>
+      <p><a href="../{ASSETS+s['slug']}.bib" download>{icon("download")}Download citation</a></p>
     </section>
   </article>
-  <footer>{link("../index.html#research","All research")}</footer>''',s)
+  <footer>{link("../index.html#research","All research",mark="back")}</footer>
+{viewer()}''',s)
 
 
 def build():
