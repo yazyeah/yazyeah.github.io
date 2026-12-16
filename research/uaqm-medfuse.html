@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAQM-MedFuse: Underestimation-Sensitive Quality-Driven Multimodal Fusion for Cuffless Blood Pressure Estimation and BP-stage Classification | Yuang Zhou</title>
+<meta name="description" content="A low average error can hide systematic underestimation of high blood pressure. We estimate the quality of pulse (PPG) and electrocardiogram (ECG) signals, adjust how much each contributes to the estimate, and apply a correction at the upper end of the pressure range.">
+<meta name="author" content="Yuang Zhou">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://yazyeah.github.io/research/uaqm-medfuse.html">
+<link rel="icon" href="data:,">
+<meta property="og:type" content="article">
+<meta property="og:title" content="UAQM-MedFuse: Underestimation-Sensitive Quality-Driven Multimodal Fusion for Cuffless Blood Pressure Estimation and BP-stage Classification | Yuang Zhou">
+<meta property="og:description" content="A low average error can hide systematic underestimation of high blood pressure. We estimate the quality of pulse (PPG) and electrocardiogram (ECG) signals, adjust how much each contributes to the estimate, and apply a correction at the upper end of the pressure range.">
+<meta property="og:url" content="https://yazyeah.github.io/research/uaqm-medfuse.html">
+<meta property="og:image" content="https://yazyeah.github.io/assets/yuang/earth.webp">
+
+<script src="../assets/yuang/tone.js?v=7236400fb2"></script>
+<link rel="stylesheet" href="../assets/yuang/site.css?v=ae2dec40a0">
+<script defer src="../assets/yuang/site.js?v=26137ffee4"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"UAQM-MedFuse: Underestimation-Sensitive Quality-Driven Multimodal Fusion for Cuffless Blood Pressure Estimation and BP-stage Classification","url":"https://yazyeah.github.io/research/uaqm-medfuse.html","author":[{"@type":"Person","name":"Yuang Zhou"},{"@type":"Person","name":"Junyuan Qin"},{"@type":"Person","name":"Aoxuan Li"}],"isBasedOn":"https://github.com/yazyeah/UAQM-MedFuse"}</script>
+</head>
+<body class="article">
+<main>
+  <header>
+    <a href="../index.html#research" class="home-link"><span aria-hidden="true">←</span> Yuang Zhou</a>
+    <div class="tone" role="group" aria-label="Page brightness">
+      <button type="button" data-level="0" aria-label="Dark" title="Dark">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.7A9.5 9.5 0 0 1 9.3 3.2a9.2 9.2 0 1 0 11.5 11.5Z"/></svg>
+      </button>
+      <input id="brightness" type="range" aria-label="Adjust brightness" min="0" max="100" step="1" value="100">
+      <button type="button" data-level="100" aria-label="Light" title="Light">
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2m0-15.6-2.2 2.2M6.4 17.6l-2.2 2.2"/></svg>
+      </button>
+    </div>
+  </header>
+  <article>
+    <h1>UAQM-MedFuse: Underestimation-Sensitive Quality-Driven Multimodal Fusion for Cuffless Blood Pressure Estimation and BP-stage Classification</h1>
+    <p class="authors">Yuang Zhou, Junyuan Qin, and Aoxuan Li</p>
+    <p class="meta"><cite>Preprint</cite> (2026)</p>
+    <p class="meta"><a href="https://github.com/yazyeah/UAQM-MedFuse">Code</a> · <a href="https://github.com/yazyeah/UAQM-MedFuse/blob/main/CITATION.cff">Citation record</a></p>
+    <p class="note">The <a href="https://doi.org/10.2139/ssrn.6954445">earlier SSRN preprint</a> uses the name SAQM-MedFuse. This page follows the <a href="https://github.com/yazyeah/UAQM-MedFuse/blob/main/CITATION.cff">revised UAQM-MedFuse record</a>.</p>
+    <section>
+      <h2>Method</h2>
+      <p>A low average error can hide systematic underestimation of high blood pressure. We estimate the quality of pulse (PPG) and electrocardiogram (ECG) signals, adjust how much each contributes to the estimate, and apply a correction at the upper end of the pressure range.</p>
+      <p>Training, validation and test groups contain different people. The held-out MIMIC-BP test set covers 228 participants. We also evaluated the frozen model on 177 surgical cases from VitalDB.</p>
+    </section>
+  <section id="stress">
+    <h2>When the pulse signal drops out</h2>
+    <p>With ten calibration examples per person and no added noise, the mean absolute error rose from 7.35 to 8.70 mmHg when the PPG signal disappeared.</p>
+    <figure>
+      <figcaption>Mean absolute error (mmHg)</figcaption>
+      <p class="note">Rows show PPG loss. Columns show Gaussian noise σ. <span class="enhanced">Choose a cell for the systolic and diastolic errors.</span></p>
+      <table class="grid" aria-label="Mean absolute error by PPG loss and noise level"><thead><tr><th scope="col">Loss</th><th scope="col">0.0</th><th scope="col">0.1</th><th scope="col">0.2</th><th scope="col">0.3</th><th scope="col">0.4</th></tr></thead>
+        <tbody><tr><th scope="row">0%</th><td><button type="button" class="cell" style="--heat:0.035" aria-label="0% PPG loss, noise 0.0, mean error 7.35 mmHg" data-mean="7.35" data-sbp="9.44" data-dbp="5.26" aria-pressed="true" disabled>7.35</button></td><td><button type="button" class="cell" style="--heat:0.100" aria-label="0% PPG loss, noise 0.1, mean error 7.99 mmHg" data-mean="7.99" data-sbp="10.17" data-dbp="5.80" aria-pressed="false" disabled>7.99</button></td><td><button type="button" class="cell" style="--heat:0.117" aria-label="0% PPG loss, noise 0.2, mean error 8.15 mmHg" data-mean="8.15" data-sbp="10.24" data-dbp="6.05" aria-pressed="false" disabled>8.15</button></td><td><button type="button" class="cell" style="--heat:0.144" aria-label="0% PPG loss, noise 0.3, mean error 8.41 mmHg" data-mean="8.41" data-sbp="10.72" data-dbp="6.11" aria-pressed="false" disabled>8.41</button></td><td><button type="button" class="cell" style="--heat:0.170" aria-label="0% PPG loss, noise 0.4, mean error 8.66 mmHg" data-mean="8.66" data-sbp="10.92" data-dbp="6.41" aria-pressed="false" disabled>8.66</button></td></tr><tr><th scope="row">25%</th><td><button type="button" class="cell" style="--heat:0.068" aria-label="25% PPG loss, noise 0.0, mean error 7.67 mmHg" data-mean="7.67" data-sbp="9.79" data-dbp="5.56" aria-pressed="false" disabled>7.67</button></td><td><button type="button" class="cell" style="--heat:0.123" aria-label="25% PPG loss, noise 0.1, mean error 8.21 mmHg" data-mean="8.21" data-sbp="10.40" data-dbp="6.03" aria-pressed="false" disabled>8.21</button></td><td><button type="button" class="cell" style="--heat:0.143" aria-label="25% PPG loss, noise 0.2, mean error 8.40 mmHg" data-mean="8.40" data-sbp="10.55" data-dbp="6.25" aria-pressed="false" disabled>8.40</button></td><td><button type="button" class="cell" style="--heat:0.161" aria-label="25% PPG loss, noise 0.3, mean error 8.59 mmHg" data-mean="8.59" data-sbp="10.81" data-dbp="6.36" aria-pressed="false" disabled>8.59</button></td><td><button type="button" class="cell" style="--heat:0.189" aria-label="25% PPG loss, noise 0.4, mean error 8.86 mmHg" data-mean="8.86" data-sbp="11.02" data-dbp="6.69" aria-pressed="false" disabled>8.86</button></td></tr><tr><th scope="row">50%</th><td><button type="button" class="cell" style="--heat:0.100" aria-label="50% PPG loss, noise 0.0, mean error 7.99 mmHg" data-mean="7.99" data-sbp="10.15" data-dbp="5.82" aria-pressed="false" disabled>7.99</button></td><td><button type="button" class="cell" style="--heat:0.135" aria-label="50% PPG loss, noise 0.1, mean error 8.33 mmHg" data-mean="8.33" data-sbp="10.54" data-dbp="6.12" aria-pressed="false" disabled>8.33</button></td><td><button type="button" class="cell" style="--heat:0.152" aria-label="50% PPG loss, noise 0.2, mean error 8.49 mmHg" data-mean="8.49" data-sbp="10.64" data-dbp="6.35" aria-pressed="false" disabled>8.49</button></td><td><button type="button" class="cell" style="--heat:0.171" aria-label="50% PPG loss, noise 0.3, mean error 8.68 mmHg" data-mean="8.68" data-sbp="10.93" data-dbp="6.44" aria-pressed="false" disabled>8.68</button></td><td><button type="button" class="cell" style="--heat:0.208" aria-label="50% PPG loss, noise 0.4, mean error 9.04 mmHg" data-mean="9.04" data-sbp="11.17" data-dbp="6.91" aria-pressed="false" disabled>9.04</button></td></tr><tr><th scope="row">75%</th><td><button type="button" class="cell" style="--heat:0.138" aria-label="75% PPG loss, noise 0.0, mean error 8.36 mmHg" data-mean="8.36" data-sbp="10.55" data-dbp="6.17" aria-pressed="false" disabled>8.36</button></td><td><button type="button" class="cell" style="--heat:0.156" aria-label="75% PPG loss, noise 0.1, mean error 8.53 mmHg" data-mean="8.53" data-sbp="10.76" data-dbp="6.31" aria-pressed="false" disabled>8.53</button></td><td><button type="button" class="cell" style="--heat:0.167" aria-label="75% PPG loss, noise 0.2, mean error 8.64 mmHg" data-mean="8.64" data-sbp="10.81" data-dbp="6.48" aria-pressed="false" disabled>8.64</button></td><td><button type="button" class="cell" style="--heat:0.196" aria-label="75% PPG loss, noise 0.3, mean error 8.92 mmHg" data-mean="8.92" data-sbp="11.15" data-dbp="6.70" aria-pressed="false" disabled>8.92</button></td><td><button type="button" class="cell" style="--heat:0.227" aria-label="75% PPG loss, noise 0.4, mean error 9.23 mmHg" data-mean="9.23" data-sbp="11.34" data-dbp="7.11" aria-pressed="false" disabled>9.23</button></td></tr><tr><th scope="row">100%</th><td><button type="button" class="cell" style="--heat:0.173" aria-label="100% PPG loss, noise 0.0, mean error 8.70 mmHg" data-mean="8.70" data-sbp="10.96" data-dbp="6.45" aria-pressed="false" disabled>8.70</button></td><td><button type="button" class="cell" style="--heat:0.178" aria-label="100% PPG loss, noise 0.1, mean error 8.74 mmHg" data-mean="8.74" data-sbp="11.00" data-dbp="6.49" aria-pressed="false" disabled>8.74</button></td><td><button type="button" class="cell" style="--heat:0.187" aria-label="100% PPG loss, noise 0.2, mean error 8.84 mmHg" data-mean="8.84" data-sbp="11.08" data-dbp="6.60" aria-pressed="false" disabled>8.84</button></td><td><button type="button" class="cell" style="--heat:0.208" aria-label="100% PPG loss, noise 0.3, mean error 9.04 mmHg" data-mean="9.04" data-sbp="11.21" data-dbp="6.87" aria-pressed="false" disabled>9.04</button></td><td><button type="button" class="cell" style="--heat:0.254" aria-label="100% PPG loss, noise 0.4, mean error 9.49 mmHg" data-mean="9.49" data-sbp="11.56" data-dbp="7.43" aria-pressed="false" disabled>9.49</button></td></tr></tbody>
+      </table>
+      <output class="readings enhanced" aria-live="polite" aria-atomic="true">
+        <span>Systolic <b id="sbp">9.44</b></span><span>Diastolic <b id="dbp">5.26</b></span><span>Mean <b id="mean">7.35</b></span>
+      </output>
+      <p class="note">The <a href="https://github.com/yazyeah/UAQM-MedFuse/blob/main/results/diagnostics/joint_dropout_noise_grid_2d.csv">reported results</a> cover 4,560 query segments in the MIMIC-BP test set. This research model has no clinical validation and should not guide medical decisions.</p>
+    </figure>
+  </section>
+    <section id="resources">
+      <h2>Resources</h2>
+      <ul>
+      <li><a href="https://github.com/yazyeah/UAQM-MedFuse/tree/main/results">Evaluation results</a></li>
+      <li><a href="https://github.com/yazyeah/UAQM-MedFuse/tree/main/figures">Model diagrams</a></li>
+      </ul>
+    </section>
+    <section id="citation">
+      <h2>Citation</h2>
+      <details>
+        <summary>BibTeX</summary>
+        <pre tabindex="0">@unpublished{zhou2026uaqmmedfuse,
+  title = {{UAQM-MedFuse}: Underestimation-Sensitive Quality-Driven Multimodal Fusion for Cuffless Blood Pressure Estimation and {BP}-stage Classification},
+  author = {Zhou, Yuang and Qin, Junyuan and Li, Aoxuan},
+  note = {Preprint},
+  url = {https://github.com/yazyeah/UAQM-MedFuse/blob/main/CITATION.cff},
+  year = {2026}
+}</pre>
+        <button type="button" id="copy" class="text-button enhanced" aria-live="polite">Copy BibTeX</button>
+      </details>
+      <p><a href="../assets/yuang/uaqm-medfuse.bib" download>Download citation</a></p>
+    </section>
+  </article>
+  <footer><a href="../index.html#research">All research</a></footer>
+</main>
+<div class="margin-drawing" aria-hidden="true"></div>
+</body>
+</html>

@@ -1,0 +1,143 @@
+[
+  {
+    "slug": "mhfl-mca",
+    "methods": [
+      "A bearing can sound different when its load changes. We combine vibration with sound or motor current to identify faults with limited training data. Each sensor has its own convolutional encoder. Cross-attention allows each encoder to draw on information from the other signal.",
+      "The model adjusts the weight of each sensor for each example. On the University of Ottawa dataset (UO), it pairs vibration with sound. On KAIST, it pairs vibration with motor current and tests on loads it never saw during training."
+    ],
+    "repo": "https://github.com/yazyeah/MHFL-MCA-Codes-Datasets-and-Results",
+    "authors": [
+      "Yuang Zhou",
+      "Tianci Zhang",
+      "Tongyang Pan",
+      "Jingsong Xie",
+      "Jinglong Chen"
+    ],
+    "title": "Multimodal heterogeneous feature learning with modality-cross-attention for robust fault diagnosis of machines under complex conditions",
+    "venue": "Advanced Engineering Informatics",
+    "detail": "77, 105277",
+    "year": 2027,
+    "doi": "10.1016/j.aei.2026.105277",
+    "bibkey": "zhou2027mhflmca",
+    "bibtype": "article",
+    "bibfields": [
+      [
+        "journal",
+        "Advanced Engineering Informatics"
+      ],
+      [
+        "volume",
+        "77"
+      ],
+      [
+        "pages",
+        "105277"
+      ]
+    ],
+    "resources": [
+      [
+        "Datasets",
+        "/blob/main/DATA.md"
+      ],
+      [
+        "Reproduction guide",
+        "/blob/main/REPRODUCIBILITY.md"
+      ],
+      [
+        "Supplementary experiments",
+        "/tree/main/MHFL-MCA%20Supplementary%20Experiments"
+      ]
+    ]
+  },
+  {
+    "slug": "sc-fast-livo2",
+    "methods": [
+      "A robot that returns to the same street can place it in two different locations on its map. To correct this drift, we extend FAST-LIVO2 with loop closure. The system compares Scan Context descriptors from LiDAR keyframes to find places the robot may have visited before.",
+      "A verified loop links two poses in a graph. Optimizing the graph distributes the correction across the trajectory. The mapping front end receives the corrected poses and can rebuild the local map."
+    ],
+    "repo": "https://github.com/jxk6575/SC_FAST_LIVO2",
+    "authors": [
+      "Yuang Zhou",
+      "Xiankun Jiang",
+      "Hongze Wang",
+      "Zihan Zhao",
+      "Xuanbo Wang"
+    ],
+    "title": "SC-FAST-LIVO2: A Cross-Modal Loop Closure Framework for Long-Term SLAM with Reduced Drift",
+    "venue": "IEEE AIRC",
+    "detail": "157–164",
+    "year": 2026,
+    "doi": "10.1109/AIRC69745.2026.11631407",
+    "bibkey": "zhou2026scfastlivo2",
+    "bibtype": "inproceedings",
+    "bibfields": [
+      [
+        "booktitle",
+        "2026 7th International Conference on Artificial Intelligence, Robotics, and Control (AIRC)"
+      ],
+      [
+        "pages",
+        "157--164"
+      ],
+      [
+        "publisher",
+        "IEEE"
+      ]
+    ],
+    "resources": [
+      [
+        "IEEE Xplore",
+        "https://ieeexplore.ieee.org/document/11631407"
+      ],
+      [
+        "ROS launch file",
+        "/blob/main/launch/mapping_with_pgo.launch"
+      ],
+      [
+        "Catkin workspace",
+        "https://github.com/yazyeah/SC_FAST_LIVO2-3"
+      ]
+    ]
+  },
+  {
+    "slug": "uaqm-medfuse",
+    "methods": [
+      "A low average error can hide systematic underestimation of high blood pressure. We estimate the quality of pulse (PPG) and electrocardiogram (ECG) signals, adjust how much each contributes to the estimate, and apply a correction at the upper end of the pressure range.",
+      "Training, validation and test groups contain different people. The held-out MIMIC-BP test set covers 228 participants. We also evaluated the frozen model on 177 surgical cases from VitalDB."
+    ],
+    "repo": "https://github.com/yazyeah/UAQM-MedFuse",
+    "authors": [
+      "Yuang Zhou",
+      "Junyuan Qin",
+      "Aoxuan Li"
+    ],
+    "title": "UAQM-MedFuse: Underestimation-Sensitive Quality-Driven Multimodal Fusion for Cuffless Blood Pressure Estimation and BP-stage Classification",
+    "venue": "Preprint",
+    "detail": "",
+    "year": 2026,
+    "doi": null,
+    "bibkey": "zhou2026uaqmmedfuse",
+    "bibtype": "unpublished",
+    "bibfields": [
+      [
+        "note",
+        "Preprint"
+      ],
+      [
+        "url",
+        "https://github.com/yazyeah/UAQM-MedFuse/blob/main/CITATION.cff"
+      ]
+    ],
+    "resources": [
+      [
+        "Evaluation results",
+        "/tree/main/results"
+      ],
+      [
+        "Model diagrams",
+        "/tree/main/figures"
+      ]
+    ],
+    "repo_record": "https://github.com/yazyeah/UAQM-MedFuse/blob/main/CITATION.cff"
+  }
+]
