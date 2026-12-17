@@ -20,6 +20,7 @@ HUST = "https://english.hust.edu.cn/"
 AIA = "https://en-aia.hust.edu.cn/"
 CSU = "https://en.csu.edu.cn/"
 DUNDEE = "https://www.dundee.ac.uk/"
+DII = "https://dii.csu.edu.cn/EN/HOME.htm"
 INSTITUTE = "Shenzhen Loop Area Institute"
 UNIVERSITY = "Huazhong University of Science and Technology"
 SCHOOL = "School of Artificial Intelligence and Automation"
@@ -217,7 +218,7 @@ def homepage():
       </li>''')
     return frame(f'''  <div id="about">
     <p class="degree">Currently a PhD student at {link(SLAI,INSTITUTE)}&nbsp;(SLAI) and the {link(AIA,SCHOOL)}&nbsp;(AIA) at {link(HUST,UNIVERSITY)}.</p>
-    <p class="degree">BEng in Mechanical Engineering, a joint degree from {link(CSU,"Central South University")} and the {link(DUNDEE,"University of Dundee")}.</p>
+    <p class="degree">BEng in Mechanical Engineering, a joint degree from {link(CSU,"Central South University")} and the {link(DUNDEE,"University of Dundee")} through the {link(DII,"Dundee International Institute")}&nbsp;(DII).</p>
     <p>I study how small language models (e.g., compact versions of Gemma and Qwen) help teams of robots decide who does what and when. I explore how to train these models to weigh the benefits of a better plan against the cost of waiting.</p>
   </div>
   <section id="research">
